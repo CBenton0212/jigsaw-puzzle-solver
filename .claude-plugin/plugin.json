@@ -1,0 +1,7 @@
+{
+  "name": "jigsaw-puzzle-solver",
+  "displayName": "Jigsaw Puzzle Solver",
+  "version": "1.0.0",
+  "description": "Puts a real jigsaw puzzle together from a photo of its loose pieces, without the picture on the box, and shows where every piece goes.",
+  "author": { "name": "CBenton0212", "url": "https://github.com/CBenton0212" }
+}
