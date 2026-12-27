@@ -19,6 +19,14 @@ It can also make a video of the pieces moving from the photo to their places.
 
 Then send Claude a photo of the pieces and ask it to solve the puzzle.
 
+## Things to ask
+
+- "Here's a photo of my puzzle pieces spread out on the table. Can you put it together?"
+- "Which pieces fit together in this photo? Start with the edges."
+- "Where does the piece in the bottom left corner go?"
+- "This is a wooden puzzle printed on both sides, so some pieces may be upside down. Give me a numbered layout and tell me which ones to turn over."
+- "Make a video of the pieces moving into place."
+
 ## Take a good photo
 
 This matters more than anything else.
@@ -27,6 +35,14 @@ This matters more than anything else.
 - Use a plain board that is a different color from the puzzle.
 - Shoot straight down, in even light.
 - Send the original file, since chat apps shrink photos. Aim for 90 pixels or more across each piece.
+
+## Troubleshooting
+
+- **Two pieces were cut out as one, or a piece is missing.** The pieces are touching, or the board is too close to the puzzle's color. Spread them out on a contrasting board and take the photo again, or ask Claude to fix the outlines.
+- **Only small sections come together.** The photo is probably too small or blurry. Send the original file, or take it from closer up.
+- **A section looks wrong.** Tell Claude which pieces don't fit. It can take them out and carry on from the parts that are right.
+- **It stops partway.** Solving can take several minutes. Progress is saved, so ask Claude to continue.
+- **Pieces marked "turn over" look wrong.** Check whether your puzzle is printed on both sides. If it isn't, tell Claude that every piece is picture side up.
 
 ## Use the scripts without Claude
 
@@ -72,6 +88,10 @@ Real photos are harder than computer-made ones. The real puzzle also had its pie
 The skill runs the Python scripts in this repository wherever Claude is working, or on your computer if you run them yourself. It uses `ffmpeg` to make the video. If Python packages from `requirements.txt` are missing, Claude may install them with `pip`.
 
 The scripts read the photo you give them and write their results to a folder you choose. They don't connect to the internet, collect data or send your photos anywhere. When you use the skill through Claude, the photo you share is part of your Claude conversation, like any other.
+
+## Help and security reports
+
+[Open an issue](https://github.com/CBenton0212/jigsaw-puzzle-solver/issues) for questions, bugs or security problems. Issues are public, so leave out anything private.
 
 ## License
 
