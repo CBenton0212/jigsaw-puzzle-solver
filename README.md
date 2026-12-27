@@ -72,3 +72,7 @@ Real photos are harder than computer-made ones. The real puzzle also had its pie
 The skill runs the Python scripts in this repository wherever Claude is working, or on your computer if you run them yourself. It uses `ffmpeg` to make the video. If Python packages from `requirements.txt` are missing, Claude may install them with `pip`.
 
 The scripts read the photo you give them and write their results to a folder you choose. They don't connect to the internet, collect data or send your photos anywhere. When you use the skill through Claude, the photo you share is part of your Claude conversation, like any other.
+
+## License
+
+[MIT](LICENSE)
