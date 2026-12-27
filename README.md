@@ -8,9 +8,13 @@ A Claude skill that puts a jigsaw puzzle together from a photo of its loose piec
 | **3. Numbered layout** | **4. Finished picture** |
 | ![Where each numbered piece goes](docs/3-numbered-layout.jpg) | ![The assembled puzzle](docs/4-solved.jpg) |
 
-Blue numbers: use the side showing in the photo. Orange numbers: turn the piece over. The example is a computer-made test puzzle with 74 pieces. The solver placed 72 by itself and the last 2 took one guided step.
+Blue numbers: use the side showing in the photo. Orange numbers: turn the piece over. The example is a computer-made test puzzle with 74 pieces. The pictures come from an earlier version of this skill that included ready-made programs, so yours may look a little different.
 
-It can also make a video of the pieces moving from the photo to their places.
+Claude can also make a video of the pieces moving from the photo to their places.
+
+## How it works
+
+This skill is a set of written instructions, with no programs inside. It teaches Claude how to cut the pieces out of the photo, compare their edges by shape and color, correct for a tilted camera, and build up from small, sure sections. Claude writes its own code for each puzzle, so expect it to take a while and use more of your plan's limits than a normal question.
 
 ## Add it to Claude
 
@@ -44,50 +48,22 @@ This matters more than anything else.
 - **It stops partway.** Solving can take several minutes. Progress is saved, so ask Claude to continue.
 - **Pieces marked "turn over" look wrong.** Check whether your puzzle is printed on both sides. If it isn't, tell Claude that every piece is picture side up.
 
-## Use the scripts without Claude
-
-You need Python 3 and, for the video, `ffmpeg`.
-
-```
-pip install -r requirements.txt
-cd skills/jigsaw-puzzle-solver
-
-python scripts/segment.py photo.jpg work --sides 2   # cut out the pieces, then look at work/check_*.png
-python scripts/solve.py work auto                    # run again to continue if time runs out
-python scripts/solve.py work holes                   # suggestions for the gaps that are left
-python scripts/solve.py work accept 0                # take a suggestion
-python scripts/render.py work out                    # the pictures shown above
-python scripts/animate.py work out/puzzle.mp4        # the video
-```
-
-Don't skip the look at `work/check_*.png`. In a 24-piece test, two touching pieces were cut out as one and left that way, and only 17 pieces were placed, one of them wrongly. The top of `segment.py` shows how to separate them.
-
-Use `--sides 1` for ordinary cardboard puzzles with a plain back. [`SKILL.md`](skills/jigsaw-puzzle-solver/SKILL.md) has the full method.
-
-To try it without a real puzzle:
-
-```
-python scripts/make_test_puzzle.py test --shape circle --pieces 60
-python scripts/segment.py test/photo.jpg test/work
-python scripts/solve.py test/work auto
-python scripts/make_test_puzzle.py test --grade test/work
-```
-
 ## How well it works
 
-| Puzzle | Placed by itself | After guided steps |
-|---|---|---|
-| Computer-made, 74 pieces | 72, all correct | 74 of 74 |
-| Computer-made, 45 pieces | 42, all correct | 45 of 45 |
-| Real 82-piece wooden puzzle, small phone photo | 48, with 76 of 80 joins correct | not taken further |
+Claude tested the instructions by building a new solver from them, fixing one mistake they contained, and running it for up to 10 minutes per puzzle:
 
-Real photos are harder than computer-made ones. The real puzzle also had its piece outlines corrected by hand first. Expect a few rounds of checking and correcting, and treat the result as a solution to try. More results, including weaker ones, are in [`hard-cases.md`](skills/jigsaw-puzzle-solver/references/hard-cases.md).
+| Puzzle | Largest section built | Right |
+|---|---|---|
+| Computer-made, 74 pieces | 71 | all 71 |
+| Computer-made, 58 pieces | 56 | all 56 |
+| Computer-made, 49 pieces | 48 | all 48 |
+| Real 82-piece wooden puzzle, small phone photo | 17, plus nine smaller sections | 77 of 86 joins |
+
+Real photos are harder than computer-made ones. The real puzzle also had its piece outlines corrected by hand first. The Claude that ran these tests had also worked out the method, and Claude writes its own code each time, so your results may be weaker. Expect a few rounds of checking and correcting, and treat the result as a solution to try. There is more in [`hard-cases.md`](skills/jigsaw-puzzle-solver/references/hard-cases.md).
 
 ## What it runs and where your photos go
 
-The skill runs the Python scripts in this repository wherever Claude is working, or on your computer if you run them yourself. It uses `ffmpeg` to make the video. If Python packages from `requirements.txt` are missing, Claude may install them with `pip`.
-
-The scripts read the photo you give them and write their results to a folder you choose. They don't connect to the internet, collect data or send your photos anywhere. When you use the skill through Claude, the photo you share is part of your Claude conversation, like any other.
+Claude writes and runs Python code wherever it is working, using common image and math packages. If a package is missing, Claude may install it. The instructions don't ask Claude to send your photo or results anywhere, and this skill collects no data. The photo you share is part of your Claude conversation, like any other.
 
 ## Help and security reports
 

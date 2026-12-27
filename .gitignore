@@ -1,10 +1,5 @@
-__pycache__/
-*.pyc
 .DS_Store
 Thumbs.db
 desktop.ini
 __MACOSX/
 *.skill
-work/
-out/
-test/
